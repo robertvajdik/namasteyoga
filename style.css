@@ -5765,6 +5765,7 @@ body.voucher-page {
     letter-spacing: .08em;
     color: var(--tc-cream-soft);
 }
+.vo-below { display: none; }
 .voucher-caption {
     max-width: 820px;
     margin: 14px auto 0;
@@ -5779,7 +5780,7 @@ body.voucher-page {
         background: #fff;
         padding: 0;
     }
-    .voucher-toolbar, .voucher-caption { display: none !important; }
+    .voucher-toolbar, .voucher-caption, .vo-below { display: none !important; }
     .voucher-sheet {
         box-shadow: none;
         border-radius: 0;
@@ -5798,83 +5799,49 @@ body.voucher-page {
     .voucher-toolbar { margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .voucher-toolbar .btn { flex: 1 1 auto; min-width: 0; }
 
-    /* Drop absolute positioning and let the content flow — the background
-       image still covers the sheet, but the text sits in a readable column. */
-    .voucher-sheet {
-        aspect-ratio: auto;
-        min-height: 520px;
-        padding: 70px 20px 32px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        text-align: center;
-        background-position: center;
-        background-size: cover;
-    }
-    .voucher-sheet::before {
-        /* Soft overlay so text stays legible over the busy illustration. */
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg,
-            rgba(99,54,36,.28) 0%,
-            rgba(99,54,36,.08) 40%,
-            rgba(99,54,36,.55) 100%);
-        pointer-events: none;
-    }
-    .vo-status,
-    .vo-price,
-    .vo-middle {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        transform: none;
-    }
-    .vo-status {
-        align-self: flex-start;
-        margin-bottom: 14px;
-        font-size: 10px;
-    }
+    /* The background artwork carries the logo, title and contacts, so the
+       sheet stays square and the overlay scales with its width (cqw) to sit
+       in the same free areas as on desktop. The message moves below. */
+    .voucher-sheet { container-type: inline-size; border-radius: 10px; }
+    .vo-status { top: 3cqw; left: 3cqw; padding: 1cqw 2.4cqw; font-size: max(8px, 2.4cqw); letter-spacing: .12em; }
     .vo-price {
-        align-self: center;
-        margin: 0 0 22px;
-        padding: 12px 22px;
-        min-width: 140px;
+        top: 3cqw; right: 3cqw;
+        min-width: 0;
+        padding: 1.6cqw 3cqw 1.8cqw;
+        border-radius: 2.4cqw;
     }
-    .vo-price small { font-size: 10px; }
-    .vo-price strong { font-size: 28px; }
-    .vo-middle {
-        width: 100%;
-        max-width: 100%;
-        margin-top: auto;
+    .vo-price small { font-size: max(7px, 2cqw); letter-spacing: .2em; margin-bottom: .4cqw; }
+    .vo-price strong { font-size: 5.4cqw; }
+    .vo-middle { top: 60%; width: 80%; }
+    .vo-for { font-size: max(12px, 3.8cqw); line-height: 1.15; }
+    .vo-sheet-msg, .vo-valid { display: none; }
+    .vo-code {
+        margin-top: 1.2cqw;
+        min-width: 0;
+        padding: .8cqw 4cqw;
+        border-radius: 1.8cqw;
     }
-    .vo-for { font-size: 17px; line-height: 1.3; }
-    .vo-msg {
-        font-size: 13px;
-        max-width: 100%;
-        margin-top: 10px;
-        max-height: none;
+    .vo-code small { font-size: max(7px, 1.9cqw); line-height: 1.3; letter-spacing: .22em; }
+    .vo-code strong { margin-top: 0; font-size: max(13px, 4.4cqw); line-height: 1.2; letter-spacing: .16em; }
+    .vo-below {
+        display: block;
+        max-width: 820px;
+        margin: 14px auto 0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #f7efe1;
+        color: #6b4a36;
+        text-align: center;
+    }
+    .vo-below-msg {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 15px;
         line-height: 1.45;
     }
-    .vo-code {
-        margin-top: 18px;
-        min-width: 0;
-        width: 100%;
-        max-width: 280px;
-        padding: 10px 18px;
-    }
-    .vo-code small { font-size: 10px; }
-    .vo-code strong { font-size: 20px; letter-spacing: .18em; margin-top: 4px; }
-    .vo-valid { margin-top: 10px; font-size: 12px; }
+    .vo-below-valid { font-size: 12.5px; letter-spacing: .06em; color: #8a6a52; }
+    .vo-below-msg + .vo-below-valid { margin-top: 6px; }
     .voucher-caption { font-size: 12px; padding: 0 6px; }
-}
-@media (max-width: 380px) {
-    .voucher-sheet { padding: 60px 14px 26px; min-height: 480px; }
-    .vo-price strong { font-size: 24px; }
-    .vo-for { font-size: 16px; }
-    .vo-code strong { font-size: 18px; letter-spacing: .14em; }
 }
 
 /* Page hero banners */
@@ -5938,4 +5905,17 @@ body.voucher-page {
     .vouchers-admin .admin-tbl td { padding: 4px 0; }
     .vouchers-admin .admin-tbl .v-nowrap { white-space: normal; }
     .vouchers-admin .admin-tbl .actions .btn { padding: 7px 10px; font-size: 12.5px; }
+}
+
+/* Site-wide notice bar (holiday closure, vacation) – text editable in admin settings */
+.site-notice {
+    background: #C0392B;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: var(--lh-snug);
+    padding: 8px 16px;
+    position: relative;
+    z-index: 2;
 }

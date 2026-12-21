@@ -5,6 +5,28 @@ require __DIR__ . '/_layout.php';
 require_once __DIR__ . '/../src/sitemap.php';
 
 $fields = [
+    'notice' => [
+        'title' => 'Oznámení na webu (volno, dovolená)',
+        'items' => [
+            'notice_text' => [
+                'label'     => 'Text oznámení',
+                'type'      => 'textarea',
+                'rows'      => 2,
+                'maxlength' => 500,
+                'hint'      => 'Zobrazí se v červeném pruhu nahoře na hlavní stránce. Např. „Vánoční volno 23. 12. 2026 – 1. 1. 2027". Nechte prázdné pro vypnutí.',
+            ],
+            'notice_from' => [
+                'label' => 'Zobrazovat od',
+                'type'  => 'date',
+                'hint'  => 'Volitelné. Prázdné = zobrazovat hned.',
+            ],
+            'notice_until' => [
+                'label' => 'Zobrazovat do (včetně)',
+                'type'  => 'date',
+                'hint'  => 'Volitelné. Po tomto dni se oznámení automaticky skryje. Prázdné = bez omezení.',
+            ],
+        ],
+    ],
     'branding' => [
         'title' => 'Značka',
         'items' => [
@@ -261,7 +283,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ny_flash_set('err', 'GA Measurement ID musí být ve tvaru G-XXXXXXX.');
             ny_redirect('settings.php');
         }
+        if ($meta['type'] === 'date' && $val !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $val)) {
+            ny_flash_set('err', 'Neplatné datum: ' . $meta['label']);
+            ny_redirect('settings.php');
+        }
         $values[$key] = $val;
+    }
+    if ($values['notice_from'] !== '' && $values['notice_until'] !== '' && $values['notice_from'] > $values['notice_until']) {
+        ny_flash_set('err', 'Oznámení: datum „od" musí být před datem „do".');
+        ny_redirect('settings.php');
     }
     ny_settings_save($values);
     ny_flash_set('ok', 'Nastavení uloženo.');

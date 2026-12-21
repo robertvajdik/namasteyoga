@@ -789,6 +789,9 @@ gtag('config', <?= json_encode($gaId) ?>, { anonymize_ip: true });
 </head>
 <body<?= $overlayHdr ? ' class="has-overlay-header"' : '' ?>>
 <header class="site-header<?= $overlayHdr ? ' overlay' : '' ?>">
+    <?php if ($active === 'home' && ($notice = ny_active_notice()) !== ''): ?>
+    <div class="site-notice" role="status"><?= nl2br(e($notice)) ?></div>
+    <?php endif; ?>
     <div class="topbar">
         <?= ny_phone_obf($phone, ny_icon('phone', 14) . ' ') ?>
         <?= ny_email_obf($email, ny_icon('mail', 14) . ' ', ['class' => 'topbar-mail']) ?>

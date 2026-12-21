@@ -37,6 +37,9 @@ function ny_settings_defaults(): array {
     return [
         'site_name'     => 'Studio Namasté',
         'site_url'      => '',
+        'notice_text'   => 'Vánoční volno 23. 12. 2026 – 1. 1. 2027',
+        'notice_from'   => '',
+        'notice_until'  => '2027-01-01',
         'phone'         => '+420 775 607 710',
         'email'         => 'studio@namasteyoga.cz',
         'address'       => 'Studio Namasté, Uherský Brod',
@@ -113,6 +116,20 @@ function ny_settings_all(bool $refresh = false): array {
 function ny_setting(string $key, string $default = ''): string {
     $all = ny_settings_all();
     return $all[$key] ?? $default;
+}
+
+/**
+ * Site-wide notice (holiday closure, vacation…) if one is active today.
+ */
+function ny_active_notice(): string {
+    $text = trim(ny_setting('notice_text'));
+    if ($text === '') return '';
+    $today = date('Y-m-d');
+    $from  = trim(ny_setting('notice_from'));
+    $until = trim(ny_setting('notice_until'));
+    if ($from !== '' && $today < $from) return '';
+    if ($until !== '' && $today > $until) return '';
+    return $text;
 }
 
 function ny_settings_save(array $values): void {

@@ -84,7 +84,7 @@ $bgVer    = (string)(@filemtime(__DIR__ . '/assets/darkovy-poukaz.jpg') ?: time(
             <div class="vo-for">pro <strong><?= e((string)$v['for_whom']) ?></strong></div>
         <?php endif; ?>
         <?php if (trim((string)($v['message'] ?? '')) !== ''): ?>
-            <div class="vo-msg">„<?= nl2br(e((string)$v['message'])) ?>"</div>
+            <div class="vo-msg vo-sheet-msg">„<?= nl2br(e((string)$v['message'])) ?>"</div>
         <?php endif; ?>
         <div class="vo-code">
             <small>Kód poukazu</small>
@@ -95,6 +95,18 @@ $bgVer    = (string)(@filemtime(__DIR__ . '/assets/darkovy-poukaz.jpg') ?: time(
         <?php endif; ?>
     </div>
 </div>
+
+<?php $hasMsg = trim((string)($v['message'] ?? '')) !== ''; ?>
+<?php if ($hasMsg || $valid !== ''): ?>
+    <div class="vo-below">
+        <?php if ($hasMsg): ?>
+            <div class="vo-below-msg">„<?= nl2br(e((string)$v['message'])) ?>"</div>
+        <?php endif; ?>
+        <?php if ($valid !== ''): ?>
+            <div class="vo-below-valid">Platnost do <?= e($valid) ?></div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
 
 <p class="voucher-caption">
     Poukaz uplatníte na recepci studia nebo při rezervaci lekce – stačí uvést kód poukazu uvedený výše.
