@@ -1004,7 +1004,7 @@ body.has-overlay-header .site-header.is-scrolled {
 
 /* Print styles */
 @media print {
-    .site-notice, .site-header, .site-footer, .mobile-cta, .cookie-banner,
+    .site-notice, .site-header, .site-footer, .mobile-cta, .cookie-banner, .snow-canvas,
     .schedule-toolbar, .btn, form, .cta-band { display: none !important; }
     body { background: #fff; color: #111; padding: 0; }
     .container.page { padding-top: 8px; }
@@ -5918,4 +5918,14 @@ body.voucher-page {
     padding: 8px 16px;
     position: relative;
     z-index: 2;
+}
+
+/* Falling snow overlay – toggled in admin settings; above .site-header (1100), below Fancybox (2000) */
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1200;
+    pointer-events: none;
 }

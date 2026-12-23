@@ -987,6 +987,72 @@ function ny_render_footer(bool $bare = false): void {
     } catch (e) { /* private mode: just hide */ if (banner) banner.hidden = true; }
 })();
 </script>
+<?php if (ny_setting('snow_enabled') === '1'): ?>
+<canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
+<script>
+(function () {
+    // Falling snow (admin → Nastavení → Efekty na webu).
+    var canvas = document.getElementById('snow');
+    var ctx = canvas.getContext('2d');
+    if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.remove(); return; }
+
+    var w = 0, h = 0, flakes = [], last = 0;
+
+    function flake(y) {
+        var depth = Math.random(); // 0 = far (small, slow), 1 = near
+        return {
+            x: Math.random() * w,
+            y: y,
+            r: 1.2 + depth * 2.4,
+            speed: 25 + depth * 45,
+            sway: 8 + Math.random() * 16,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.5 + depth * 0.45
+        };
+    }
+
+    function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var oldW = w;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Thin outline keeps white flakes visible on the light page background.
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#8FAFC4';
+        ctx.lineWidth = 0.7;
+        if (oldW) flakes.forEach(function (f) { f.x *= w / oldW; });
+        var count = Math.min(110, Math.max(30, Math.round(w * h / 14000)));
+        while (flakes.length < count) flakes.push(flake(Math.random() * h));
+        flakes.length = count;
+    }
+
+    function frame(now) {
+        var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; // no jump after a hidden tab
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.speed * dt;
+            f.phase += dt;
+            if (f.y > h + 5) f = flakes[i] = flake(-5);
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(f.x + Math.sin(f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+        requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(frame);
+})();
+</script>
+<?php endif; ?>
 </body>
 </html><?php
 }

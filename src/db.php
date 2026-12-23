@@ -40,6 +40,7 @@ function ny_settings_defaults(): array {
         'notice_text'   => 'Vánoční volno 23. 12. 2026 – 1. 1. 2027',
         'notice_from'   => '',
         'notice_until'  => '2027-01-01',
+        'snow_enabled'  => '0',
         'phone'         => '+420 775 607 710',
         'email'         => 'studio@namasteyoga.cz',
         'address'       => 'Studio Namasté, Uherský Brod',

@@ -27,6 +27,17 @@ $fields = [
             ],
         ],
     ],
+    'effects' => [
+        'title' => 'Efekty na webu',
+        'items' => [
+            'snow_enabled' => [
+                'label'   => 'Padající sníh',
+                'type'    => 'select',
+                'options' => ['0' => 'Vypnuto', '1' => 'Zapnuto'],
+                'hint'    => 'Zobrazí padající vločky na všech stránkách webu. Návštěvníkům, kteří mají v zařízení omezené animace, se sníh nezobrazí.',
+            ],
+        ],
+    ],
     'branding' => [
         'title' => 'Značka',
         'items' => [
@@ -287,6 +298,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ny_flash_set('err', 'Neplatné datum: ' . $meta['label']);
             ny_redirect('settings.php');
         }
+        if ($meta['type'] === 'select' && !array_key_exists($val, $meta['options'])) {
+            ny_flash_set('err', 'Neplatná hodnota: ' . $meta['label']);
+            ny_redirect('settings.php');
+        }
         $values[$key] = $val;
     }
     if ($values['notice_from'] !== '' && $values['notice_until'] !== '' && $values['notice_from'] > $values['notice_until']) {
@@ -320,6 +335,12 @@ ny_admin_render_header('Nastavení webu', 'settings');
                                 name="<?= e($key) ?>"
                                 rows="<?= (int)($meta['rows'] ?? 3) ?>"
                                 maxlength="<?= (int)($meta['maxlength'] ?? 300) ?>"><?= e((string)($current[$key] ?? '')) ?></textarea>
+                        <?php elseif (($meta['type'] ?? '') === 'select'): ?>
+                            <select name="<?= e($key) ?>">
+                                <?php foreach ($meta['options'] as $optVal => $optLabel): ?>
+                                    <option value="<?= e((string)$optVal) ?>" <?= (string)($current[$key] ?? '') === (string)$optVal ? 'selected' : '' ?>><?= e($optLabel) ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         <?php else: ?>
                             <input
                                 type="<?= e($meta['type']) ?>"
