@@ -1004,7 +1004,7 @@ body.has-overlay-header .site-header.is-scrolled {
 
 /* Print styles */
 @media print {
-    .site-header, .site-footer, .mobile-cta, .cookie-banner,
+    .site-notice, .site-header, .site-footer, .mobile-cta, .cookie-banner,
     .schedule-toolbar, .btn, form, .cta-band { display: none !important; }
     body { background: #fff; color: #111; padding: 0; }
     .container.page { padding-top: 8px; }

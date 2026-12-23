@@ -13,7 +13,7 @@ $fields = [
                 'type'      => 'textarea',
                 'rows'      => 2,
                 'maxlength' => 500,
-                'hint'      => 'Zobrazí se v červeném pruhu nahoře na hlavní stránce. Např. „Vánoční volno 23. 12. 2026 – 1. 1. 2027". Nechte prázdné pro vypnutí.',
+                'hint'      => 'Zobrazí se v červeném pruhu úplně nahoře na všech stránkách webu. Např. „Vánoční volno 23. 12. 2026 – 1. 1. 2027". Nechte prázdné pro vypnutí.',
             ],
             'notice_from' => [
                 'label' => 'Zobrazovat od',
